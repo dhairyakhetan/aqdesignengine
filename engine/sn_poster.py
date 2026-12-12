@@ -414,6 +414,15 @@ def sold_out(F=FACTS):
         line(F["cause"], 1018, 330, bold=True), _heart_after(34, 8))
 
 
+def sold_out_story(F=FACTS):
+    """9:16 sold out (owner, 2026-12-12): the story() skeleton (title below the lights, the ~1420-1680 band left clear for
+    Instagram's link sticker, footer pill lifted) carrying the sold_out copy. No phase is named: the ask did not name one."""
+    Wd, Ht = SIZES["story"]
+    return Wd, Ht, "".join([(photo_bg(Wd, Ht, *BG_PHOTO) if BG_PHOTO else ""), stars(Wd, Ht), lights_top(Wd), title(dy=230, k=1.0),
+        line("SOLD OUT", 1200, 860, bold=True), line(f'SEE YOU ON {F["date"]}', 1310, 760),
+        gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])   # no cause line: the footer pill already carries it
+
+
 def group_full(F=FACTS, n=1):
     """WhatsApp 'group N is full' poster: the Disco Diwali sold-out beat (small group tag, huge IS FULL, a wink line, details to follow) in the Starry Night kit."""
     Wd, Ht = SIZES["feed"]
@@ -452,7 +461,7 @@ def wa_dp(F=FACTS):
 KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": countdown,
          "details": details, "venue": venue, "tickets_open": tickets_open, "early_bird": early_bird,
          "early_bird_story": early_bird_story, "early_bird_pay": early_bird_pay, "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
-         "wa_poster": wa_poster, "group_full": group_full}
+         "wa_poster": wa_poster, "group_full": group_full, "sold_out_story": sold_out_story}
 
 
 async def render(kinds=None, out_dir=None, scale=2):
