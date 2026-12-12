@@ -168,14 +168,14 @@ def theme_dress():
     """theme_launch with a group photo and the dress code line (owner, 2026-12-08)."""
     return theme_launch(GROUP, dress="RED & WHITE")
 
-def story_early_sold(F=sn.FACTS, label="EARLY BIRD", label_cy=1198, details=True, label_w=560):
+def story_early_sold(F=sn.FACTS, label="EARLY BIRD", label_cy=1198, details=True, label_w=560, dy=0):
     """Story: the owner's 'SOLD OUT' sash (kit/sold_out_banner.png, 2026-12-08) across the early-bird story. No price is shown: none has been given.
     The logo is shrunk and lifted so the sash, which is thick, lands below it; details sit above the band kept clear for Instagram's link sticker."""
     Wd, Ht = SIZES["story"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd), title(dy=100, k=.85, deco=False),
         img("sold_out_banner.png", -30, 572, w=1140, z=40, extra="filter:drop-shadow(0 14px 0 rgba(0,0,0,.5));"),
         line(label, label_cy, label_w, bold=True),
-        *([line("MONDAY, 28 DECEMBER", 1334, 800, bold=True), line(F["time"], 1394, 340, bold=True), line(F["venue_short"], 1450, 600)] if details else []),
+        *([line("MONDAY, 28 DECEMBER", 1334 + dy, 800, bold=True), line(F["time"], 1394 + dy, 340, bold=True), line(F["venue_short"], 1450 + dy, 600)] if details else []),
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 def story_phase1_sold(F=sn.FACTS):
@@ -193,11 +193,11 @@ def phase1_sold(F=sn.FACTS, label="PHASE 1", details=True, label_w=340):
         gift_pile(Ht, Wd), footer_strip(Ht, Wd, bottom=52)])
 
 def phase2_sold(F=sn.FACTS):
-    """Phase 2 SOLD OUT feed poster (owner, 2026-12-12): the sash and the phase label only; date, time and venue removed."""
-    return phase1_sold(F, label="PHASE 2", details=False, label_w=440)
+    """Phase 2 SOLD OUT feed poster (owner, 2026-12-12): the phase 1 sold-out layout with a PHASE 2 label; date, time and venue kept (owner), price and sale date left out."""
+    return phase1_sold(F, label="PHASE 2")
 
 def story_phase2_sold(F=sn.FACTS):
-    return story_early_sold(F, label="PHASE 2", label_cy=1330, details=False, label_w=600)
+    return story_early_sold(F, label="PHASE 2", label_cy=1262, label_w=500, dy=22)
 
 
 def dj_reveal(photo="dj_santa.jpg", focus="50% 40%", head="DJ REVEAL SOON", note=None, box=(520, 520)):
