@@ -192,7 +192,7 @@ PHASE1_JOBS = [("ph1_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.34, .5
 
 
 PHASE2 = {"label": "PHASE 2 TICKETS", "price": "RS 850", "opens": "14TH DECEMBER", "time": "6 PM"}   # owner, 2026-12-12
-PHASE2_JOBS = [("ph2_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.46, .34, .40, .34, .40, .20, .50, .46, .50, .40], 1)]
+PHASE2_JOBS = [("ph2_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.46, .58, .40, .34, .40, .20, .50, .46, .34, .40], 1)]
 
 
 def photo_story(i, tk=None, jobs=None):
