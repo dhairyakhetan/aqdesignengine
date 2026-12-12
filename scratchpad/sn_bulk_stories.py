@@ -191,6 +191,10 @@ PHASE1 = {"label": "PHASE 1 TICKETS", "price": "RS 750", "opens": "11TH DECEMBER
 PHASE1_JOBS = [("ph1_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.34, .50, .30, .34, .40, .44, .34, .44, .46, .52], 1)]
 
 
+PHASE2 = {"label": "PHASE 2 TICKETS", "price": "RS 850", "opens": "14TH DECEMBER", "time": "6 PM"}   # owner, 2026-12-12
+PHASE2_JOBS = [("ph2_%02d.jpg" % n, "50% 50%", d) for n, d in enumerate([.46, .34, .40, .34, .40, .20, .50, .46, .50, .40], 1)]
+
+
 def photo_story(i, tk=None, jobs=None):
     tk = tk or {"label": "EARLY BIRD TICKETS", "price": EB["price"], "opens": EB["opens"], "time": EB["time"]}
     name, focus, dim = (jobs or PHOTO_JOBS)[i]
@@ -202,24 +206,26 @@ def photo_story(i, tk=None, jobs=None):
     return "".join(body)
 
 
-async def main_photo(keys=None, scale=1, phase1=False):
+async def main_photo(keys=None, scale=1, phase1=False, phase2=False):
     from playwright.async_api import async_playwright
-    out_dir = os.path.join(OUT, "phase1" if phase1 else "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
+    out_dir = os.path.join(OUT, "phase2" if phase2 else "phase1" if phase1 else "photo"); os.makedirs(os.path.join(out_dir, "_html"), exist_ok=True)
     async with async_playwright() as pw:
         br = await pw.chromium.launch(args=["--allow-file-access-from-files", "--no-sandbox"], executable_path=os.environ.get("CHR"))
         pg = await br.new_page(device_scale_factor=scale)
         for i in (keys if keys is not None else range(10)):
             hp = os.path.join(out_dir, "_html", f"p{i + 1:02d}.html")
-            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, photo_story(i, PHASE1, PHASE1_JOBS) if phase1 else photo_story(i)))
+            open(hp, "w", encoding="utf-8").write(sn.page(Wd, Ht, photo_story(i, PHASE2, PHASE2_JOBS) if phase2 else photo_story(i, PHASE1, PHASE1_JOBS) if phase1 else photo_story(i)))
             await pg.set_viewport_size({"width": Wd, "height": Ht}); await pg.goto("file:///" + hp)
             await pg.wait_for_function("window.__ready===1"); await pg.wait_for_timeout(500)
-            out = os.path.join(out_dir, f"{'ph1' if phase1 else 'p'}{i + 1:02d}_photo.png")
+            out = os.path.join(out_dir, f"{'ph2' if phase2 else 'ph1' if phase1 else 'p'}{i + 1:02d}_photo.png")
             await pg.screenshot(path=out, clip={"x": 0, "y": 0, "width": Wd, "height": Ht}); print("saved", out)
         await br.close()
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["phase1"]:
+    if sys.argv[1:2] == ["phase2"]:
+        asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1")), phase2=True))
+    elif sys.argv[1:2] == ["phase1"]:
         asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1")), phase1=True))
     elif sys.argv[1:2] == ["photo"]:
         asyncio.run(main_photo(scale=int(os.environ.get("SCALE", "1"))))
