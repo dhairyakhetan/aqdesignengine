@@ -396,8 +396,8 @@ def early_bird_pay(F=FACTS, price="RS 650", slots=60, payee="TERRAROOTS", tier="
     The QR is the owner's merchant code (kit/qr_early_bird.png, rebuilt module-for-module, decodes to the identical payload)."""
     Wd, Ht = SIZES["feed"]
     return Wd, Ht, "".join([stars(Wd, Ht), lights_top(Wd, center=False), title(dy=-6, k=.32),
-        line(f"{tier} \u00b7 {slots} SLOTS" if slots else tier, 342, 640 if slots else 560, bold=True),
-        line(f"{price} PER {unit}", 402, 480 if unit == "SLOT" else 560, bold=True),
+        line(f"{tier} \u00b7 {slots} SLOTS" if slots else tier, 342, 640 if slots else min(560, 40 * len(tier)), bold=True),
+        line(f"{price} PER {unit}" if price else "SCAN & PAY", 402, (480 if unit == "SLOT" else 560) if price else 400, bold=True),
         _qr_card(Wd // 2, 438, size=480, pad=20),
         line(payee, 944, 230, bold=True),
         _info_row("icon_calendar.png", F["date"] + " " + F["year"], 982, size=26),
@@ -455,6 +455,7 @@ KINDS = {"announce": announce, "save_the_date": save_the_date, "countdown": coun
          "phase1_pay": lambda: early_bird_pay(price="RS 750", slots=100, tier="PHASE 1"),
          "community_pay": lambda: early_bird_pay(price="RS 700", slots=50, tier="COMMUNITY PHASE"),
          "phase2_pay": lambda: early_bird_pay(price="RS 850", slots=None, tier="PHASE 2 TICKETS"),
+         "stalls_pay": lambda: early_bird_pay(price=None, slots=None, tier="STALLS"),
          "special_guests_pay": lambda: early_bird_pay(price="RS 650", slots=None, tier="SPECIAL GUESTS", unit="PERSON"), "sold_out": sold_out, "story": story, "wa_dp": wa_dp,
          "wa_poster": wa_poster, "group_full": group_full}
 
