@@ -48,7 +48,7 @@ s1 = sk.poster([("bone", top1, 840), ("indigo", bot1, None)], W, H)
 
 # 2  chat
 top2 = pad(sk.slide_header(2, N)
-           + f'<h1 style="font-weight:400;font-size:86px;line-height:1.0;letter-spacing:-.05em;margin-top:30px">Questions we get.<br>{sk.mark("Answers we wish we sent.", "")}</h1>'
+           + f'<h1 style="font-weight:400;font-size:76px;line-height:1.0;letter-spacing:-.05em;margin-top:24px">Questions we get.<br>{sk.mark("Answers we wish we sent.", "")}</h1>'
            + "".join(them(q) + us(a) for q, a in CHAT)
            + f'<div style="margin-top:26px;display:flex;align-items:center;justify-content:space-between">{sk.pchip(strings[7], -3, "dark", 36)}</div>'
            + sk.art(sk.swipe_arrow("#1F1F1F"), "right:64px;bottom:50px"), "50px 64px")
