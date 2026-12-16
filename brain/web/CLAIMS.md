@@ -16,7 +16,6 @@
 - `cd763ff6d` **fact** · w0.87 · Plantation Drive: 30+ drives, 4,000+ saplings planted across Kolkata; promotes environmental sustainability and long-term ecological responsibility. #environment #figma #numbers #project #th_06
 - `cbc9962e5` **fact** · w0.85 · Paradox 2026 features 10 events over 6 days. #duration #event_count #figma #p4_01
 - `cba5534d7` **event** · w0.85 · Paradox 2026 includes 10 competitive events: Cricket, Shark Tank, Basketball, IPL Auction, Pickleball, Dance, MUN, FIFA, Best Manager, Photography. #events #figma #p4_02 #paradox #structure
-- `c306d1b6e` **fact** · w0.70 · Shikshaq launched January 2024 (owner, 2026-12-16); owner also said 'going to be 2 years', which conflicts with Jan 2024 as of Dec 2026 (nearly 3 years): age unresolved #shikshaq #timeline *(not yet folded into the doc)*
 - `c2cbb338c` **fact** · w0.69 · PARADOX annual fest: 3 editions, 3,000+ participants, 12 events. #event #festival #figma #numbers #th_06
 - `c2d4e469f` **event** · w0.69 · Paradox 4.0 runs 1st to 6th June, 2026 in Kolkata, India. #dates #figma #location #p4_01
 - `c3dd6a30d` **fact** · w0.69 · Paradox 2026 runs 1st-6th June with 10 ways to win and prize money distributed across all 10 events for winners and runners-up. #dates #figma #p4_02 #paradox #prizes #structure
@@ -224,6 +223,10 @@
 - `c35502b9e` **fact** · w0.61 · AquaTerra promotion channels: school networks/groups, Instagram/reels, marketing posts, website, and offline stunts/events. #AquaTerra #figma #marketing-channels #p4_11 *(not yet folded into the doc)*
 - `c5219abd4` **event** · w0.61 · Disco Diwali is described as a traditional Diwali event with food/sales stalls, cash prizes, surprise gifts, and DJ entertainment. #Disco-Diwali #event-format #figma #p4_11 *(not yet folded into the doc)*
 - `ccdb0cfc4` **fact** · w0.61 · Stalls at PARADOX 2026 offer high footfall, direct audience connection, social media exposure, basic amenities, dedicated shoutouts, brand showcase, and ample space. #PARADOX-2026 #figma #p4_11 #sponsorship #stalls *(not yet folded into the doc)*
+
+## [[SHIKSHAQ]]
+
+- `c6b822413` **fact** · w0.70 · Shikshaq: building ~2 years (hits 2 years in Jan 2027), 100+ students helped build it, past papers live in the high hundreds with thousands more queued, completely free, built by students for students; people confuse it with a tuition teacher, AI tutor or an event (owner, 2026-12-16) #positioning #shikshaq #timeline *(not yet folded into the doc)*
 
 ## [[SPONSOR_DECKS]]
 
