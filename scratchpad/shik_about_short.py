@@ -1,4 +1,4 @@
-"""Shikshaq 'what is Shikshaq' condensed: ONE all-in-one post, and a 2-slide carousel. Collab with AquaTerra. 1080x1350.
+"""Shikshaq 'what is Shikshaq' condensed: ONE all-in-one post, and a 2-slide carousel. A student led startup by NGO AquaTerra. 1080x1350.
 Same facts/adaptations as shik_about_carousel.py (no digits; 'hundreds live, more queued up'; AQ logo unmodified on the credit).
 Run: PYTHONIOENCODING=utf-8 python scratchpad/shik_about_short.py"""
 import asyncio, os, sys
@@ -15,7 +15,7 @@ W, H = sk.SIZES["feed"]
 strings = ["So, what even is", "Shikshaq?", "We get asked a lot.", "Things we have been called", "A tuition teacher", "An AI tutor", "An event", "Nope",
   "Students find teachers. Students share", "papers.", "Free. Built by students, for students.",
   "Almost two years of building. Over a hundred students have helped, and hundreds of papers are live with more queued up.",
-  "in collaboration with", "shikshaq.in", "Almost two years of building,", "mostly in silence.",
+  "A student led startup by NGO", "shikshaq.in", "Almost two years of building,", "mostly in silence.",
   "It turns two in January. Over a hundred students have helped build it, and we are still shaping it every day.",
   "Hundreds of papers live. More queued up.", "Free.", "Built by students, for students.", "Find your teacher. Find your paper.",
   "That is it.", "Students find teachers. Students share papers.", "what people think we are", "Things we have been", "called.", "Free to read"]
@@ -24,7 +24,7 @@ errs, warns = sk.copy_gate(strings); print(errs); assert not errs, errs
 def pad(inner, p="56px 64px"): return f'<div style="position:relative;height:100%;padding:{p}">{inner}</div>'
 def aq_row(color="var(--card)"):
     return (f'<div style="display:inline-flex;align-items:center;gap:18px;background:{color};border-radius:26px;padding:14px 24px;box-shadow:var(--ring-card)">'
-            f'<span style="font-size:24px;color:var(--prose);font-weight:600">in collaboration with</span><img src="{core.LOGO}" alt="AquaTerra" style="height:42px"></div>')
+            f'<span style="font-size:24px;color:var(--prose);font-weight:600">A student led startup by NGO</span><img src="{core.LOGO}" alt="AquaTerra" style="height:42px"></div>')
 def nope(a, size=46, pad_="22px 30px"):
     return (f'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;background:var(--muted);border-radius:36px;box-shadow:var(--ring-card);padding:{pad_}">'
             f'<span style="font-family:Archivo;font-weight:800;font-size:{size}px;letter-spacing:-.04em;text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:var(--orange)">{a}</span>'
@@ -69,7 +69,6 @@ two_b = sk.poster([("lav", b_top, 880), ("dark", b_bot, None)], W, H)
 
 async def main():
     r1 = await sk.render_carousel([one], "out/shikshaq", "about-one", W, H, copy=strings)
-    r2 = await sk.render_carousel([two_a, two_b], "out/shikshaq", "about-two", W, H, copy=strings)
-    return r1 + r2
+    return r1
 res = asyncio.run(main())
 print("CLEAN" if all(r.clean for r in res) else "NOT CLEAN: " + "; ".join(m for r in res for m in r.hard))
