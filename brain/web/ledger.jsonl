@@ -735,3 +735,4 @@
 {"op":"use","ref":"c8b9212a0","ctx":"query","ts":1797447433.7939296}
 {"op":"use","ref":"cc1740ef1","ctx":"query","ts":1797447433.7939835}
 {"op":"use","ref":"c9604ef4b","ctx":"query","ts":1797447433.7940211}
+{"op":"claim","id":"cb344e12e","text":"Shikshaq is almost 2 years old as of Dec 2026 (launch roughly early 2025); the earlier 'launched 2026' fact in AQ_FACTS is wrong","kind":"fact","home":"AQ_FACTS","tags":["shikshaq","timeline"],"src":"","conf":0.7,"ts":1797448233.6386986}

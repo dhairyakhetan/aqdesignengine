@@ -15,16 +15,16 @@ async def _launch(self, **kw):
 _bt.BrowserType.launch = _launch
 W, H = sk.SIZES["feed"]; F = sk.FACTS
 rows = [("2021", "A few students start AquaTerra in Kolkata."),
-        ("2026", "Shikshaq launches as an AquaTerra startup."),
-        ("Now", f"{F['teachers']} teachers, and still free for every family.")]
-copy = ["Who we are", "Finding a tutor shouldn't", "take 11 days.",
+        ("Day 1", "Shikshaq launches as an AquaTerra startup."),
+        ("Now", f"Almost 2 years on. {F['teachers']} teachers, still free.")]
+copy = ["Who we are, almost 2 years in", "Finding a tutor shouldn't", "take 11 days.",
         "We are Shikshaq: a free directory of verified Kolkata tuition teachers, plus past papers. Built by students.",
         "Why we are here", "So we check first.", "Every teacher is verified before a family sees them, and we take zero commission.",
         "How we got here"] + [a + " " + b for a, b in rows]
 errs, warns = sk.copy_gate(copy); print(errs, warns); assert not errs, errs
 
 top = (f'<div style="padding:56px 64px">{sk.logo(False, 64)}'
-       f'<p class="eyebrow" style="font-size:30px;margin-top:40px">Who we are</p>'
+       f'<p class="eyebrow" style="font-size:30px;margin-top:40px">Who we are, almost 2 years in</p>'
        f'<h1 style="font-weight:400;font-size:92px;line-height:1.02;letter-spacing:-.05em;margin-top:24px;white-space:nowrap">'
        f'Finding a tutor shouldn&rsquo;t<br><b style="font-weight:800;color:var(--orange)" data-accent-display>take 11 days.</b></h1>'
        f'<p style="font-size:34px;line-height:1.3;margin-top:28px;max-width:860px;color:var(--prose)">{copy[3]}</p></div>')
