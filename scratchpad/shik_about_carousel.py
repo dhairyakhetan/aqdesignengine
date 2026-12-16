@@ -1,4 +1,4 @@
-"""CAROUSEL: "What is Shikshaq?" a witty 6-slide explainer, a collab with AquaTerra (1080x1350).
+"""CAROUSEL: "What is Shikshaq?" a witty 6-slide explainer, a student led startup by NGO AquaTerra (1080x1350).
 
 Mechanism: the questions people really send us ("is it a tutor? an AI? an event?") answered in one swipe, then the real answer,
 the two-year build story, the paper shelf, and the free + built by students close. Built ONLY from engine/shikshaq.py.
@@ -22,7 +22,7 @@ _a.BrowserType.launch = _launch
 
 W, H = sk.SIZES["feed"]; N = 6
 COPY = {
- 1: dict(h=["So, what even is", "Shikshaq?"], sub="We get asked a lot. Swipe for the answer.", chip="a collab with AquaTerra"),
+ 1: dict(h=["So, what even is", "Shikshaq?"], sub="We get asked a lot. Swipe for the answer.", chip="a student led startup by NGO AquaTerra"),
  2: dict(eb="what people think we are", h=["Things we have been", "called."], rows=[("A tuition teacher", "Nope"), ("An AI tutor", "Nope"), ("An event", "Nope")],
          chip="no tickets. no stage."),
  3: dict(eb="what we actually are", h=["Students find teachers. Students share papers.", "That is it."], chip="simple, really"),
@@ -30,7 +30,7 @@ COPY = {
          body="It turns two in January. Over a hundred students have helped build it, and we are still shaping it every day."),
  5: dict(eb="the shelf", h=["Hundreds of papers live.", "More queued up."],
          body="Our team processes them one by one, so you do not have to hunt for them.", chip="more landing soon"),
- 6: dict(h1="Free.", h2="Built by students, for students.", foot="Find your teacher. Find your paper.", url="shikshaq.in", sticker="Free to read", collab="in collaboration with"),
+ 6: dict(h1="Free.", h2="Built by students, for students.", foot="Find your teacher. Find your paper.", url="shikshaq.in", sticker="Free to read", collab="A student led startup by NGO"),
 }
 strings = []
 for c in COPY.values():
@@ -61,7 +61,7 @@ top1 = pad(sk.slide_header(1, N)
            + f'<p style="font-size:38px;color:var(--prose);margin-top:44px">{c["sub"]}</p>'
            + sk.place(sk.pchip("?!", -8, "dark", 44), "right:190px;top:136px")
            + sk.place(sk.pchip("?!", 7, "dark", 44), "right:64px;top:150px"))
-bot1 = pad(sk.place(sk.pchip(c["chip"], -4, "bone", 44), "left:64px;top:110px")
+bot1 = pad(sk.place(sk.pchip(c["chip"], -4, "bone", 38), "left:64px;top:110px")
            + sk.art(sk.mascot("orange", cls="", size=340), "right:-30px;bottom:-70px")
            + sk.art(sk.swipe_arrow("#fff"), "left:64px;bottom:56px"), "0")
 s1 = sk.poster([("bone", top1, 800), ("indigo", bot1, None)], W, H)
