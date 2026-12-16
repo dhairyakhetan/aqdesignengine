@@ -736,3 +736,5 @@
 {"op":"use","ref":"cc1740ef1","ctx":"query","ts":1797447433.7939835}
 {"op":"use","ref":"c9604ef4b","ctx":"query","ts":1797447433.7940211}
 {"op":"claim","id":"cb344e12e","text":"Shikshaq is almost 2 years old as of Dec 2026 (launch roughly early 2025); the earlier 'launched 2026' fact in AQ_FACTS is wrong","kind":"fact","home":"AQ_FACTS","tags":["shikshaq","timeline"],"src":"","conf":0.7,"ts":1797448233.6386986}
+{"op":"claim","id":"c306d1b6e","text":"Shikshaq launched January 2024 (owner, 2026-12-16); owner also said 'going to be 2 years', which conflicts with Jan 2024 as of Dec 2026 (nearly 3 years): age unresolved","kind":"fact","home":"AQ_FACTS","tags":["shikshaq","timeline"],"src":"","conf":0.7,"ts":1797448270.7409055}
+{"op":"supersede","old":"cb344e12e","new":"c306d1b6e","ts":1797448270.7410715}
