@@ -73,7 +73,7 @@ top1 = pad(sk.slide_header(1, N)
 bot1 = pad(sk.place(sk.pchip(c["chip"], -4, "bone", 48), "left:64px;top:110px")
            + sk.art(sk.mascot("orange", cls="", size=340), "right:-30px;bottom:-70px")
            + sk.art(sk.swipe_arrow("#fff"), "left:64px;bottom:56px"), "0")
-s1 = sk.poster([("bone", top1, 800), ("indigo", bot1, None)], W, H)
+s1 = sk.poster([("bone", top1, 800), ("dark", bot1, None)], W, H)
 
 
 # ---------- 2 not a tuition teacher (teachers mode) ---------------------------------------------
@@ -117,7 +117,7 @@ bot5 = pad(row(c["r1"], c["s1"], "var(--orange-tint)", "var(--orange-deep)", dot
            + row(c["r2"], c["s2"], "var(--indigo-tint)", "var(--indigo-deep)", dot("#4351FF"))
            + row(c["r3"], c["s3"], "var(--card)", "var(--text2)", dot("#776F67"))
            + sk.art(sk.swipe_arrow("#fff"), "left:64px;bottom:50px"), "44px 64px")
-s5 = sk.poster([("bone", top5, 740), ("indigo", bot5, None)], W, H)
+s5 = sk.poster([("bone", top5, 740), ("dark", bot5, None)], W, H)
 
 # ---------- 6 two years, quietly ------------------------------------------------------------------
 c = COPY[6]
@@ -145,8 +145,14 @@ bot7 = pad(f'<p style="font-family:Geist;font-weight:500;font-size:30px;color:va
 s7 = sk.poster([("mint", top7, 900), ("dark", bot7, None)], W, H)
 
 
+# base colour: the page ground behind every panel is Shikshaq indigo (owner request, 2026-12-16). No panel on this
+# carousel is indigo any more (slides 1 and 5 use the dark panel), so frame and panel never merge.
+GROUND = '<div style="position:absolute;inset:0;background:var(--indigo)"></div>'
+s1, s2, s3, s4, s5, s6, s7 = [GROUND + x for x in (s1, s2, s3, s4, s5, s6, s7)]
+
+
 async def main():
-    return await sk.render_carousel([s1, s2, s3, s4, s5, s6, s7], "out/shikshaq", "what-is-shikshaq", W, H, copy=strings)
+    return await sk.render_carousel([s1, s2, s3, s4, s5, s6, s7], "out/shikshaq", "what-is-shikshaq-indigo", W, H, copy=strings)
 
 if __name__ == "__main__":
     res = asyncio.run(main())
