@@ -44,7 +44,7 @@ bot2 = pad(f'<p style="font-family:Archivo;font-weight:800;font-size:56px;letter
            f'<p style="font-size:26px;color:var(--page);margin-top:26px">{t["ca"]}</p>'
            f'<p style="font-family:Archivo;font-weight:800;font-size:60px;letter-spacing:-.05em;color:#fff;line-height:1.05">{t["cb"]}</p>'
            f'<span class="pill go" data-tap style="position:absolute;right:56px;bottom:44px;height:84px;padding:0 42px;font-size:34px;font-weight:800">{t["url"]}</span>', "40px 56px")
-s2 = GROUND + sk.poster([("bone", top2, 700), ("orange", mid2, 320), ("dark", bot2, None)], W, H)
+s2 = GROUND + sk.poster([("bone", top2, 692), ("orange", mid2, 290), ("dark", bot2, None)], W, H)
 
 async def main():
     return await sk.render_carousel([s1, s2], "out/shikshaq", "what-is-shikshaq-2up", W, H, copy=strings)
