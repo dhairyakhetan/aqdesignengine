@@ -1,7 +1,7 @@
-"""CAROUSEL (4 slides, 1080x1350): "What is Shikshaq?" with witty comebacks. A student led startup by NGO AquaTerra.
-Slides: 1 hook | 2 the three confusions + comebacks | 3 what it is + the two-year build | 4 free, built by students, URL, credit.
-No digits in copy; paper count stays "hundreds live, more queued up" (CLAUDE.md D5: public site counts 655/661, owner says almost a thousand).
-AQ logo unmodified on the credit; nothing else AQ.
+"""CAROUSEL v2 (4 slides, 1080x1350): "Please stop asking if Shikshaq is a tutor." A student led startup by NGO AquaTerra.
+Voice: dry, self-aware. Slide 2 is a chat of "questions we get / answers we wish we sent" (labelled as imagined, so no fake DMs are claimed).
+Slides: 1 hook | 2 chat comebacks | 3 the real answer + two-year build | 4 free, built by students, URL, credit.
+No digits in copy; paper count stays "hundreds live, more queued up" (CLAUDE.md D5). AQ logo unmodified on the credit; nothing else AQ.
 Run: PYTHONIOENCODING=utf-8 python scratchpad/shik_about_four.py"""
 import asyncio, os, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,65 +14,62 @@ async def _launch(self, **kw):
     return await _orig(self, **kw)
 _a.BrowserType.launch = _launch
 W, H = sk.SIZES["feed"]; N = 4
-QA = [("Is it a tuition teacher?", "No chalk. Just a search bar."),
-      ("An AI tutor?", "No robots. Just students."),
-      ("An event?", "No tickets. No DJ. Only papers.")]
 CREDIT = "A student led startup by NGO"
-strings = ["So, what even is", "Shikshaq?", "We get asked a lot. Swipe for the answer.", "a student led startup by NGO AquaTerra",
-           "Frequently asked.", "Rarely right.", "Swipe for the real answer", CREDIT,
-           "the real answer", "Students find teachers. Students share", "papers.",
-           "Almost two years in the making. Over a hundred students have helped, and hundreds of papers are live with more queued up.",
-           "still shaping it every day", "Free.", "Built by students, for students.", "Find your teacher. Find your paper.", "shikshaq.in", "Free to read"]
-for q, a in QA: strings += [q, a]
+CHAT = [("what time is the class?", "There is no class. There is only the paper."),
+        ("is this the AI one?", "The only AI here is a student with a highlighter."),
+        ("where is the event? ticket price?", "Free. Because there is no event.")]
+strings = ["Please stop asking if", "Shikshaq is a", "tutor.", "we love you though", "a student led startup by NGO AquaTerra",
+           "Questions we get.", "Answers we wish we sent.", "imagined, but only just",
+           "Students find teachers.", "Students share", "papers.", "That is the whole thing.",
+           "Almost two years in. Over a hundred students have helped build it. Hundreds of papers are live, with more queued up.", "still building",
+           "Free.", "Built by students, for students.", "Find your teacher. Find your paper.", "shikshaq.in", CREDIT, "Free to read", "Swipe, we have answers"]
+for q, a in CHAT: strings += [q, a]
 errs, warns = sk.copy_gate(strings); print(errs); assert not errs, errs
 
 def pad(inner, p="56px 64px"): return f'<div style="position:relative;height:100%;padding:{p}">{inner}</div>'
 def aq_pill():
     return (f'<div style="display:inline-flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--card);border-radius:28px;padding:20px 28px;box-shadow:var(--ring-card)">'
             f'<span style="font-size:24px;color:var(--prose);font-weight:600">{CREDIT}</span><img src="{core.LOGO}" alt="AquaTerra" style="height:46px;display:block"></div>')
-def qa(q, a):
-    return (f'<div style="margin-top:20px;background:var(--muted);border-radius:40px;box-shadow:var(--ring-card);padding:26px 38px">'
-            f'<p style="font-family:Geist;font-weight:600;font-size:30px;color:var(--text2);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--orange)">{q}</p>'
-            f'<p style="font-family:Archivo;font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1.05;margin-top:10px">{a}</p></div>')
+def them(t):
+    return (f'<div style="display:flex;justify-content:flex-start;margin-top:26px"><div style="max-width:700px;background:var(--card);border-radius:44px 44px 44px 10px;'
+            f'box-shadow:var(--ring-card);padding:22px 38px;font-size:36px;font-weight:600;color:var(--ink)">{t}</div></div>')
+def us(t):
+    return (f'<div style="display:flex;justify-content:flex-end;margin-top:14px"><div style="max-width:800px;background:var(--indigo);border-radius:44px 44px 10px 44px;'
+            f'padding:24px 40px;font-family:Archivo;font-weight:800;font-size:44px;letter-spacing:-.035em;line-height:1.05;color:#fff">{t}</div></div>')
 
-# 1
+# 1  hook
 top1 = pad(sk.slide_header(1, N)
-           + f'<h1 style="font-weight:400;font-size:128px;line-height:1.02;letter-spacing:-.05em;margin-top:190px;max-width:900px">So, what even is {sk.mark("Shikshaq?", "papers")}</h1>'
-           + f'<p style="font-size:38px;color:var(--prose);margin-top:44px">{strings[2]}</p>'
-           + sk.place(sk.pchip("?!", -8, "dark", 44), "right:190px;top:136px") + sk.place(sk.pchip("?!", 7, "dark", 44), "right:64px;top:150px"))
-bot1 = pad(sk.place(sk.pchip(strings[3], -3, "bone", 38), "left:64px;top:110px")
-           + sk.art(sk.mascot("orange", cls="", size=340), "right:-30px;bottom:-70px")
+           + f'<h1 style="font-weight:400;font-size:120px;line-height:1.0;letter-spacing:-.055em;margin-top:110px">Please stop asking if Shikshaq is a {sk.mark("tutor.", "papers")}</h1>'
+           + sk.place(sk.pchip(strings[3], -5, "dark", 42), "left:64px;top:715px"))
+bot1 = pad(sk.place(sk.pchip(strings[4], -2, "bone", 36), "left:64px;top:60px")
+           + sk.art(sk.mascot("orange", cls="", size=300), "right:-30px;bottom:-70px")
            + sk.art(sk.swipe_arrow("#fff"), "left:64px;bottom:56px"), "0")
-s1 = sk.poster([("bone", top1, 800), ("indigo", bot1, None)], W, H)
+s1 = sk.poster([("bone", top1, 840), ("indigo", bot1, None)], W, H)
 
-# 2
+# 2  chat
 top2 = pad(sk.slide_header(2, N)
-           + f'<h1 style="font-weight:400;font-size:100px;line-height:1.02;letter-spacing:-.05em;margin-top:44px">Frequently asked.<br>{sk.mark("Rarely right.", "")}</h1>'
-           + '<div style="margin-top:30px">' + "".join(qa(q, a) for q, a in QA) + '</div>', "50px 64px")
-bot2 = pad(sk.place(sk.pchip(strings[6], 4, "bone", 40), "left:64px;top:60px")
-           + sk.art(sk.blob("meh", 200), "right:70px;top:30px")
-           + sk.art(sk.swipe_arrow("#F9F5F1"), "left:64px;bottom:44px"), "0")
-s2 = sk.poster([("bone", top2, 1050), ("dark", bot2, None)], W, H)
+           + f'<h1 style="font-weight:400;font-size:86px;line-height:1.0;letter-spacing:-.05em;margin-top:30px">Questions we get.<br>{sk.mark("Answers we wish we sent.", "")}</h1>'
+           + "".join(them(q) + us(a) for q, a in CHAT)
+           + f'<div style="margin-top:26px;display:flex;align-items:center;justify-content:space-between">{sk.pchip(strings[7], -3, "dark", 36)}</div>'
+           + sk.art(sk.swipe_arrow("#1F1F1F"), "right:64px;bottom:50px"), "50px 64px")
+s2 = sk.poster([("lav", top2, None)], W, H)
 
-# 3
-top3 = pad(sk.slide_header(3, N)
-           + f'<p style="font-family:Geist;font-weight:600;font-size:32px;color:var(--indigo-deep);margin-top:70px">the real answer</p>'
-           + f'<h1 style="font-weight:400;font-size:104px;line-height:1.02;letter-spacing:-.05em;margin-top:24px">Students find teachers. Students share {sk.mark("papers.", "")}</h1>'
-           + f'<p style="font-size:36px;line-height:1.4;color:var(--prose);margin-top:36px;max-width:880px">{strings[11]}</p>', "50px 64px")
-bot3 = pad(sk.art(sk.lobe(230, "#FF8000"), "right:300px;bottom:-40px") + sk.art(sk.sun(190, "#FFC700"), "left:64px;bottom:50px")
-           + sk.place(sk.pchip(strings[12], -4, "bone", 40), "left:64px;top:60px")
-           + sk.art(sk.swipe_arrow("#fff"), "right:64px;bottom:56px"), "0")
-s3 = sk.poster([("lav", top3, 920), ("indigo", bot3, None)], W, H)
+# 3  real answer
+top3 = pad(sk.slide_header(3, N, on_dark=True)
+           + f'<h1 style="font-weight:400;font-size:124px;line-height:.98;letter-spacing:-.06em;color:#fff;margin-top:70px">Students find teachers.<br>Students share <b style="font-weight:800">papers.</b></h1>'
+           + sk.place(sk.pchip(strings[11], -5, "bone", 46), "left:64px;bottom:50px"), "56px 64px")
+bot3 = pad(f'<p style="font-size:40px;line-height:1.3;color:var(--ink);font-weight:600;max-width:900px">{strings[12]}</p>'
+           + sk.place(sk.pchip(strings[13], 5, "dark", 38), "right:64px;bottom:44px"), "56px 64px")
+s3 = sk.poster([("indigo", top3, 860), ("peach", bot3, None)], W, H)
 
-# 4
+# 4  free
 top4 = pad(sk.slide_header(4, N)
-           + f'<h1 style="font-weight:800;font-size:230px;line-height:.9;letter-spacing:-.06em;margin-top:110px">Free.</h1>'
-           + f'<h2 style="font-weight:400;font-size:92px;line-height:1.05;letter-spacing:-.05em;margin-top:30px;max-width:900px">{sk.mark("Built by students, for students.", "papers")}</h2>'
-           + sk.place(sk.pchip("Free to read", 6, "dark", 40), "right:64px;top:150px"))
+           + f'<h1 style="font-weight:800;font-size:300px;line-height:.86;letter-spacing:-.065em;margin-top:70px">Free.</h1>'
+           + f'<h2 style="font-weight:400;font-size:96px;line-height:1.04;letter-spacing:-.05em;margin-top:34px;max-width:920px">{sk.mark("Built by students, for students.", "papers")}</h2>')
 bot4 = pad(f'<p style="font-family:Archivo;font-weight:800;font-size:56px;letter-spacing:-.045em;line-height:1.05;color:#fff;max-width:560px">Find your teacher. Find your paper.</p>'
            f'<span class="pill go" data-tap style="position:absolute;right:64px;top:56px;height:92px;padding:0 44px;font-size:36px;font-weight:800">shikshaq.in</span>'
            f'<div style="position:absolute;left:64px;bottom:52px">{aq_pill()}</div>', "56px 64px")
-s4 = sk.poster([("bone", top4, 800), ("dark", bot4, None)], W, H)
+s4 = sk.poster([("bone", top4, 840), ("dark", bot4, None)], W, H)
 
 async def main():
     return await sk.render_carousel([s1, s2, s3, s4], "out/shikshaq", "about-four", W, H, copy=strings)
