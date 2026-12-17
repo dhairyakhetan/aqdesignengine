@@ -34,25 +34,32 @@ def no_row(t):
 
 # 1
 top1 = pad(sk.slide_header(1, N)
-           + f'<h1 style="font-weight:400;font-size:128px;line-height:1.0;letter-spacing:-.055em;margin-top:120px">Please stop asking if Shikshaq is an {sk.mark("event.", "papers")}</h1>')
+           + f'<h1 style="font-weight:400;font-size:128px;line-height:1.0;letter-spacing:-.055em;margin-top:120px">Please stop asking if Shikshaq is an {sk.mark("event.", "papers")}</h1>'
+           + sk.art(sk.character("pencil", 130, -14), "left:70px;bottom:30px")
+           + sk.art(sk.sun(120, "#FFC700"), "left:330px;bottom:26px")
+           + sk.art(sk.character("kulhad", 120, 10), "left:560px;bottom:30px")
+           + sk.art(sk.lobe(110, "#FF8000"), "right:90px;bottom:26px"))
 bot1 = pad(f'<p style="font-family:Geist;font-weight:600;font-size:30px;color:#fff;opacity:1">{strings[3]}</p>'
            f'<p style="font-family:Archivo;font-weight:800;font-size:54px;letter-spacing:-.04em;line-height:1.08;color:#fff;margin-top:16px;max-width:900px">{strings[2]}</p>'
            + sk.art(sk.swipe_arrow("#fff"), "left:64px;bottom:50px") + sk.art(sk.mascot("orange", cls="", size=260), "right:-30px;bottom:-60px"), "60px 64px")
-s1 = sk.poster([("bone", top1, 760), ("indigo", bot1, None)], W, H)
+s1 = sk.poster([("bone", top1, 800), ("indigo", bot1, None)], W, H)
 
 # 2
 top2 = pad(sk.slide_header(2, N)
            + f'<h1 style="font-weight:400;font-size:100px;line-height:1.0;letter-spacing:-.05em;margin-top:40px">Let&rsquo;s clear <br>this {sk.mark("up.", "")}</h1>'
+           + sk.art(sk.sun(200, "#FFC700"), "right:90px;top:110px") + sk.art(sk.character("star", 110, 14), "right:340px;top:190px")
            + '<div style="margin-top:20px">' + "".join(no_row(t.replace("'", "&rsquo;")) for t in MIS) + '</div>', "50px 64px")
 bot2 = pad(f'<p style="font-family:Geist;font-weight:600;font-size:28px;color:var(--ink)">{strings[7]}</p>'
-           f'<p style="font-family:Archivo;font-weight:800;font-size:56px;letter-spacing:-.045em;line-height:1.05;color:var(--ink);margin-top:12px;max-width:860px">It&rsquo;s for every student who wants it.</p>'
-           + sk.art(sk.swipe_arrow("#1F1F1F"), "right:64px;bottom:40px"), "50px 64px")
+           f'<p style="font-family:Archivo;font-weight:800;font-size:56px;letter-spacing:-.045em;line-height:1.05;color:var(--ink);margin-top:12px;max-width:640px">It&rsquo;s for every student who wants it.</p>'
+           + sk.art(sk.blob("good", 190), "right:60px;top:50px")
+           + sk.art(sk.swipe_arrow("#1F1F1F"), "right:64px;bottom:30px"), "50px 64px")
 s2 = sk.poster([("lav", top2, 1000), ("orange", bot2, None)], W, H)
 
 # 3
 top3 = pad(sk.slide_header(3, N)
            + f'<h1 style="font-weight:400;font-size:116px;line-height:1.0;letter-spacing:-.055em;margin-top:90px">We started {sk.mark("almost two years", "")} back.</h1>'
-           + f'<p style="font-size:38px;color:var(--prose);margin-top:36px">{strings[9]}</p>', "50px 64px")
+           + f'<p style="font-size:38px;color:var(--prose);margin-top:36px">{strings[9]}</p>'
+           + sk.art(sk.character("bulb", 170, -10), "right:90px;bottom:44px") + sk.art(sk.lobe(130, "#4351FF"), "right:330px;bottom:70px"), "50px 64px")
 stat = lambda big, lab, fs: (f'<div style="flex:1;background:var(--card);border-radius:44px;box-shadow:var(--ring-card);padding:34px 36px"><div style="font-family:Archivo;font-weight:800;font-size:{fs}px;letter-spacing:-.06em;line-height:.9;color:var(--ink)">{big}</div>'
                              f'<p style="font-size:34px;line-height:1.2;color:var(--prose);margin-top:18px">{lab}</p></div>')
 bot3 = pad(f'<div style="display:flex;gap:22px">{stat(T, "verified teachers", 170)}{stat("Hundreds", "of past papers, with more queued up", 82)}</div>'
@@ -62,10 +69,12 @@ s3 = sk.poster([("bone", top3, 780), ("indigo", bot3, None)], W, H)
 # 4
 top4 = pad(sk.slide_header(4, N)
            + f'<h1 style="font-weight:400;font-size:130px;line-height:1.0;letter-spacing:-.055em;margin-top:70px">By students.<br>For {sk.mark("students.", "papers")}</h1>'
-           + f'<h2 style="font-weight:800;font-size:250px;line-height:.9;letter-spacing:-.065em;margin-top:44px">Free.</h2>', "50px 64px")
+           + f'<h2 style="font-weight:800;font-size:250px;line-height:.9;letter-spacing:-.065em;margin-top:44px">Free.</h2>'
+           + sk.art(sk.sun(250, "#FFC700"), "right:60px;bottom:50px"), "50px 64px")
 bot4 = pad(f'<p style="font-family:Archivo;font-weight:800;font-size:54px;letter-spacing:-.045em;line-height:1.05;color:#fff;max-width:520px">Find it on our website.</p>'
            f'<span class="pill go" data-tap style="position:absolute;right:64px;top:52px;height:96px;padding:0 48px;font-size:40px;font-weight:800">shikshaq.in</span>'
-           f'<div style="position:absolute;left:64px;bottom:50px">{aq_pill()}</div>', "56px 64px")
+           f'<div style="position:absolute;left:64px;bottom:50px">{aq_pill()}</div>'
+           + sk.art(sk.blob("great", 200), "right:70px;bottom:40px"), "56px 64px")
 s4 = sk.poster([("bone", top4, 860), ("dark", bot4, None)], W, H)
 
 async def main():
