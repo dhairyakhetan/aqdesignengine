@@ -302,4 +302,12 @@ tag_lines = [l for l in wk.splitlines() if l.startswith("Hashtags (")]
 ok(len(tag_lines) == 3 and all(int(l.split("(")[1].split(")")[0]) <= 8 for l in tag_lines), "every post has at most 8 hashtags")
 ok(len([f for f in os.listdir("out/shikshaq/2026-W49") if f[:2] in ("01", "02", "03") and f.endswith(".png")]) == 3 and os.path.exists("out/shikshaq/2026-W49/_week.png"), "three PNGs and a contact sheet are written")
 
+# ── owner-confirmed scale words (2026-12-17: "thousands of papers") ───────────────────────────────────────────────
+e, _ = sk.copy_gate(["Thousands of past papers."]); ok(any("unsourced social proof" in x for x in e), "'thousands' is refused until the owner confirms it")
+sk.confirm_scale("thousands", "papers", "test")
+e, _ = sk.copy_gate(["Thousands of past papers."]); ok(e == [], "once confirmed for papers, 'thousands of past papers' passes")
+e, _ = sk.copy_gate(["Thousands of teachers."]); ok(any("unsourced social proof" in x for x in e), "the confirmation is narrow: 'thousands of teachers' still fails")
+e, _ = sk.copy_gate(["Trusted by everyone."]); ok(any("unsourced social proof" in x for x in e), "other social-proof words stay banned")
+sk.FACTS.pop("scale_ok", None)
+
 print(f"\nALL {N} ASSERTIONS PASSED")

@@ -370,6 +370,13 @@ def _fact_numbers(facts):
     return ok
 
 
+def confirm_scale(word, about="papers", source="owner, this session"):
+    """Owner-confirmed SCALE WORD (e.g. "thousands"). The gate bans these as unsourced social proof; this lets ONE word through,
+    only in a string that mentions `about`, and records who said so. Lasts for this process only."""
+    FACTS.setdefault("scale_ok", {})[word.lower()] = (about, source)
+    return word
+
+
 def copy_gate(strings, facts=None, extra_ok=(), today=None):
     """Hard-fail copy rules. Returns (errors, warnings). strings: an iterable of visible strings.
     A digit must trace to a fact, a class numeral in context ("Class 10"), or `extra_ok`."""
@@ -380,7 +387,11 @@ def copy_gate(strings, facts=None, extra_ok=(), today=None):
         if not s:
             continue
         for rx, why in _BANNED:
-            if rx.search(s):
+            m_ = rx.search(s)
+            if m_:
+                sc = facts.get("scale_ok", {}).get(m_.group(0).lower()) if why == "unsourced social proof" else None
+                if sc and sc[0] in s.lower():
+                    continue  # owner confirmed this scale word for this subject
                 errors.append(f"{why}: {s[:70]!r}")
         for m in re.finditer(r"[\u20B9]?\d[\d,]*", s):
             raw = m.group(0).lstrip("\u20B9")
