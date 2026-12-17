@@ -29,8 +29,8 @@ def aq_pill():
             f'<span style="font-size:24px;color:var(--prose);font-weight:600">{CREDIT}</span><img src="{core.LOGO}" alt="AquaTerra" style="height:46px;display:block"></div>')
 def no_row(t):
     return (f'<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;background:var(--card);border-radius:40px;box-shadow:var(--ring-card);padding:26px 38px">'
-            f'<span style="font-family:Archivo;font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1.05;max-width:640px;text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:var(--orange)">{t}</span>'
-            f'<span style="font-family:Archivo;font-weight:800;font-size:64px;letter-spacing:-.05em;background:var(--orange);color:var(--ink);border-radius:26px;padding:6px 30px;transform:rotate(-4deg)">NO</span></div>')
+            f'<span style="font-family:Archivo;font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1.05;max-width:640px;text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:var(--indigo)">{t}</span>'
+            f'<span style="font-family:Archivo;font-weight:800;font-size:64px;letter-spacing:-.05em;background:var(--panel);color:var(--page);border-radius:26px;padding:6px 30px;transform:rotate(-4deg)">NO</span></div>')
 
 # 1
 top1 = pad(sk.slide_header(1, N)
@@ -38,7 +38,7 @@ top1 = pad(sk.slide_header(1, N)
            + sk.art(sk.character("pencil", 130, -14), "left:70px;bottom:30px")
            + sk.art(sk.sun(120, "#FFC700"), "left:330px;bottom:26px")
            + sk.art(sk.character("kulhad", 120, 10), "left:560px;bottom:30px")
-           + sk.art(sk.lobe(110, "#FF8000"), "right:90px;bottom:26px"))
+           + sk.art(sk.lobe(110, "#5B7BD9"), "right:90px;bottom:26px"))
 bot1 = pad(f'<p style="font-family:Geist;font-weight:600;font-size:30px;color:#fff;opacity:1">{strings[3]}</p>'
            f'<p style="font-family:Archivo;font-weight:800;font-size:54px;letter-spacing:-.04em;line-height:1.08;color:#fff;margin-top:16px;max-width:900px">{strings[2]}</p>'
            + sk.art(sk.swipe_arrow("#fff"), "left:64px;bottom:50px") + sk.art(sk.mascot("orange", cls="", size=260), "right:-30px;bottom:-60px"), "60px 64px")
@@ -46,8 +46,8 @@ s1 = sk.poster([("bone", top1, 800), ("indigo", bot1, None)], W, H)
 
 # 2
 top2 = pad(sk.slide_header(2, N)
-           + f'<h1 style="font-weight:400;font-size:100px;line-height:1.0;letter-spacing:-.05em;margin-top:40px">Let&rsquo;s clear <br>this {sk.mark("up.", "")}</h1>'
-           + sk.art(sk.sun(200, "#FFC700"), "right:90px;top:110px") + sk.art(sk.character("star", 110, 14), "right:340px;top:190px")
+           + f'<h1 style="font-weight:400;font-size:100px;line-height:1.0;letter-spacing:-.05em;margin-top:40px">Let&rsquo;s clear <br>this {sk.mark("up.", "papers")}</h1>'
+           + sk.art(sk.sun(170, "#FFC700"), "right:100px;top:130px")
            + '<div style="margin-top:20px">' + "".join(no_row(t.replace("'", "&rsquo;")) for t in MIS) + '</div>', "50px 64px")
 bot2 = pad(f'<p style="font-family:Geist;font-weight:600;font-size:28px;color:var(--ink)">{strings[7]}</p>'
            f'<p style="font-family:Archivo;font-weight:800;font-size:56px;letter-spacing:-.045em;line-height:1.05;color:var(--ink);margin-top:12px;max-width:640px">It&rsquo;s for every student who wants it.</p>'
@@ -74,7 +74,7 @@ top4 = pad(sk.slide_header(4, N)
 bot4 = pad(f'<p style="font-family:Archivo;font-weight:800;font-size:54px;letter-spacing:-.045em;line-height:1.05;color:#fff;max-width:520px">Find it on our website.</p>'
            f'<span class="pill go" data-tap style="position:absolute;right:64px;top:52px;height:96px;padding:0 48px;font-size:40px;font-weight:800">shikshaq.in</span>'
            f'<div style="position:absolute;left:64px;bottom:50px">{aq_pill()}</div>'
-           + sk.art(sk.blob("great", 200), "right:70px;bottom:40px"), "56px 64px")
+           + sk.art(sk.blob("good", 200), "right:70px;bottom:40px"), "56px 64px")
 s4 = sk.poster([("bone", top4, 860), ("dark", bot4, None)], W, H)
 
 async def main():

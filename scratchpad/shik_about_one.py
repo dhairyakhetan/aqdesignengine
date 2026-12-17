@@ -23,8 +23,8 @@ errs, warns = sk.copy_gate(strings); print(errs); assert not errs, errs
 def pad(inner, p="40px 56px"): return f'<div style="position:relative;height:100%;padding:{p}">{inner}</div>'
 def no_row(t):
     return (f'<div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:12px;background:var(--card);border-radius:30px;box-shadow:var(--ring-card);padding:8px 24px 8px 30px">'
-            f'<span style="font-family:Archivo;font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1.05;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--orange)">{t}</span>'
-            f'<span style="font-family:Archivo;font-weight:800;font-size:38px;letter-spacing:-.05em;background:var(--orange);color:var(--ink);border-radius:18px;padding:0 20px;transform:rotate(-4deg)">NO</span></div>')
+            f'<span style="font-family:Archivo;font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1.05;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--indigo)">{t}</span>'
+            f'<span style="font-family:Archivo;font-weight:800;font-size:38px;letter-spacing:-.05em;background:var(--panel);color:var(--page);border-radius:18px;padding:0 20px;transform:rotate(-4deg)">NO</span></div>')
 stat = lambda big, lab, fs: (f'<div style="flex:1;background:var(--card);border-radius:36px;box-shadow:var(--ring-card);padding:14px 26px"><div style="font-family:Archivo;font-weight:800;font-size:{fs}px;letter-spacing:-.06em;line-height:.9">{big}</div>'
                              f'<p style="font-size:26px;line-height:1.15;color:var(--prose);margin-top:6px">{lab}</p></div>')
 
