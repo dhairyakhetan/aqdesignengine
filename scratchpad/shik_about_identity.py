@@ -124,11 +124,11 @@ slides.append(sk.poster([("lav", top, 1050), ("dark", bottom("papers and answers
 
 # 10 community
 top = pad(sk.slide_header(10, N) + eyebrow("the community", "var(--indigo-deep)", 40) + H1("Students help students.", "help students.", 100, "papers", 16)
-          + card("Send a paper you have", "Sat a prelim or a half yearly? Share it so the next batch does not have to hunt.", "book", TILE_P)
+          + card("Send a paper you have", "Sat a prelim? Share it so the next batch skips the hunt.", "book", TILE_P)
           + card("Recommend a teacher", "Know a good one? Tell us and we will reach out to get them listed, free.", "people", TILE_P)
-          + card("Teach? List yourself", "Set your own rate and keep all of it. We never take a cut.", "rupee", TILE_P)
+          + card("Teach? List yourself", "Set your own rate and keep all of it.", "rupee", TILE_P)
           + card("Help build it", "Over a hundred students already have.", "heart", TILE_P), "46px 64px")
-slides.append(sk.poster([("lav", top, 1205), ("dark", bottom("you can be part of it", 3, sk.art(sk.sun(110, "#FFC700"), "right:70px;top:34px"), arrow=None), None)], W, H))
+slides.append(sk.poster([("lav", top, 1165), ("dark", bottom("you can be part of it", 3, sk.art(sk.sun(90, "#FFC700"), "right:70px;top:22px"), arrow=None), None)], W, H))
 
 # 9 why families trust it
 top = pad(sk.slide_header(11, N) + eyebrow("why families trust it", "var(--orange-deep)", 40) + H1("Verified. Free. Honest.", "Honest.", 96, "", 16)
