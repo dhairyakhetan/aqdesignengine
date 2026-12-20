@@ -59,6 +59,10 @@ def para(t, size=36, color="var(--prose)", top=30, mw=900): return f'<p style="f
 def aq_pill():
     return (f'<div style="display:inline-flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--card);border-radius:28px;padding:20px 28px;box-shadow:var(--ring-card)">'
             f'<span style="font-size:24px;color:var(--prose);font-weight:600">{T(CREDIT)}</span><img src="{core.LOGO}" alt="AquaTerra" style="height:46px;display:block"></div>')
+def lockup():
+    return (f'<div style="position:absolute;left:64px;right:64px;bottom:44px;display:flex;align-items:center;justify-content:space-between;gap:30px;background:var(--card);border-radius:36px;box-shadow:var(--ring-card);padding:26px 36px">'
+            f'{sk.logo(False, 80)}<span style="width:3px;align-self:stretch;background:#D9D2C8;border-radius:2px"></span>'
+            f'<span style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span style="font-size:24px;color:var(--prose);font-weight:600">{T(CREDIT)}</span><img src="{core.LOGO}" alt="AquaTerra" style="height:62px;display:block"></span></div>')
 def card(title, body, icon="shield", tile=("var(--panel)", "#F9F5F1"), gap=18, tsize=42, bsize=30):
     return (f'<div style="display:flex;align-items:flex-start;gap:24px;margin-top:{gap}px;background:var(--card);border-radius:38px;box-shadow:var(--ring-card);padding:22px 30px 24px 22px">'
             f'<span style="flex:none;width:80px;height:80px;border-radius:50%;background:{tile[0]};display:grid;place-items:center">{sk.icon(icon, 42, tile[1], 2.6)}</span>'
@@ -112,8 +116,8 @@ def how(n, t):
             f'<span style="font-family:Archivo;font-weight:800;font-size:42px;letter-spacing:-.04em;line-height:1.05;color:#fff">{T(t)}</span></div>')
 dk = pad(f'<p style="font-family:Geist;font-weight:600;font-size:28px;color:#BDB6AD">{T("how you can be part of it")}</p>'
          + how(1, "Send us a paper you have.") + how(2, "Recommend a teacher.") + how(3, "Teach? List yourself, free.")
-         + f'<span class="pill go" data-tap style="position:absolute;right:64px;bottom:44px;height:80px;padding:0 40px;font-size:34px;font-weight:800">{T("shikshaq.in")}</span>'
-         + f'<div style="position:absolute;left:64px;bottom:44px">{aq_pill()}</div>', "46px 64px")
+         + f'<span class="pill go" data-tap style="position:absolute;right:64px;bottom:232px;height:80px;padding:0 40px;font-size:34px;font-weight:800">{T("shikshaq.in")}</span>'
+         + lockup(), "46px 64px")
 slides.append(sk.poster([("bone", top, 700), ("dark", dk, None)], W, H))
 
 errs, warns = sk.copy_gate(strings); print(errs); assert not errs, errs
