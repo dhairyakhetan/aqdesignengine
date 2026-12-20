@@ -47,10 +47,14 @@ slides.append(sk.poster([("bone", top, 800), ("indigo", bot, None)], W, H))
 
 # 3 who we are
 dk = pad(sk.slide_header(2, N, on_dark=True) + eyebrow("who we are", "#BDB6AD", 56)
-         + f'<h1 style="font-weight:800;font-size:118px;line-height:1.0;letter-spacing:-.055em;color:#fff;margin-top:26px">{T("Built by students and for students.")}</h1>', "46px 64px")
-bn = pad(para("Shikshaq is a student led initiative by AquaTerra. Almost two years in, our community has helped shape it by sharing teacher contacts and school past papers, making learning a little easier and a lot more accessible. Who understands student struggles better than students themselves?", 36, "var(--prose)", 0)
-         + f'<div style="position:absolute;left:64px;bottom:44px">{aq_pill()}</div>' + sk.art(sk.character("backpack", 120, 8), "right:64px;bottom:50px"), "46px 64px")
-slides.append(sk.poster([("dark", dk, 600), ("bone", bn, None)], W, H))
+         + f'<h1 style="font-weight:800;font-size:104px;line-height:1.0;letter-spacing:-.055em;color:#fff;margin-top:24px">{T("Built by students")}<br>{T("and for")} {sk.mark(T("students."), "papers")}</h1>'
+         + f'<p style="font-size:35px;line-height:1.36;color:#E4DED5;margin-top:44px;max-width:900px">{T("Shikshaq is a student led initiative by AquaTerra. Almost two years in, our community has helped shape it by sharing teacher contacts and school past papers, making learning a little easier and a lot more accessible. Who understands student struggles better than students themselves?")}</p>'
+                  + sk.art(sk.character("pencil", 110, -14), "left:80px;bottom:300px")
+         + sk.art(sk.character("star", 100, 12), "left:330px;bottom:290px")
+         + sk.art(sk.character("book", 110, -8), "left:560px;bottom:300px")
+         + sk.art(sk.sun(120, "#FFC700"), "left:790px;bottom:285px")
+         + f'<div style="position:absolute;left:64px;bottom:60px">{aq_pill()}</div>' + sk.art(sk.character("backpack", 130, 8), "right:70px;bottom:62px"), "46px 64px")
+slides.append(sk.poster([("dark", dk, None)], W, H))
 
 # 4 in one place
 top = pad(sk.slide_header(3, N) + eyebrow("what it is", "var(--ink)", 40) + H1("Tutors and past papers, in one place.", "in one place.", 84, "", 16)
