@@ -47,8 +47,8 @@ slides.append(sk.poster([("bone", top, 800), ("indigo", bot, None)], W, H))
 
 # 3 who we are
 dk = pad(sk.slide_header(2, N, on_dark=True) + eyebrow("who we are", "#BDB6AD", 56)
-         + f'<h1 style="font-weight:800;font-size:92px;line-height:1.0;letter-spacing:-.055em;color:#fff;margin-top:26px">{T("Built by students, to make study resources easier to find.")}</h1>', "46px 64px")
-bn = pad(para("Shikshaq is run by students, under AquaTerra, an NGO. We began almost two years ago, and more than a hundred students have helped to build it. We are still improving it every day.", 36, "var(--prose)", 0)
+         + f'<h1 style="font-weight:800;font-size:92px;line-height:1.0;letter-spacing:-.055em;color:#fff;margin-top:26px">{T("Built by students, for students, and with students.")}</h1>', "46px 64px")
+bn = pad(para("Shikshaq is a student led initiative by AquaTerra. Almost two years in, our community has helped shape it by sharing teacher contacts and school past papers, making learning a little easier and a lot more accessible. Who understands student struggles better than students themselves? We speak for students, after all!", 31, "var(--prose)", 0)
          + f'<div style="position:absolute;left:64px;bottom:44px">{aq_pill()}</div>' + sk.art(sk.character("backpack", 120, 8), "right:64px;bottom:50px"), "46px 64px")
 slides.append(sk.poster([("dark", dk, 760), ("bone", bn, None)], W, H))
 
