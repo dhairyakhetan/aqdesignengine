@@ -47,8 +47,8 @@ slides.append(sk.poster([("bone", top, 800), ("indigo", bot, None)], W, H))
 
 # 3 who we are
 dk = pad(sk.slide_header(2, N, on_dark=True) + eyebrow("who we are", "#BDB6AD", 56)
-         + f'<h1 style="font-weight:800;font-size:92px;line-height:1.0;letter-spacing:-.055em;color:#fff;margin-top:26px">{T("A student platform, making school resources easier to reach.")}</h1>', "46px 64px")
-bn = pad(para("Shikshaq is a student focused platform under AquaTerra, an NGO. We started almost two years back, and over a hundred students have helped build it. We are still shaping it every day.", 36, "var(--prose)", 0)
+         + f'<h1 style="font-weight:800;font-size:92px;line-height:1.0;letter-spacing:-.055em;color:#fff;margin-top:26px">{T("Built by students, to make study resources easier to find.")}</h1>', "46px 64px")
+bn = pad(para("Shikshaq is run by students, under AquaTerra, an NGO. We began almost two years ago, and more than a hundred students have helped to build it. We are still improving it every day.", 36, "var(--prose)", 0)
          + f'<div style="position:absolute;left:64px;bottom:44px">{aq_pill()}</div>' + sk.art(sk.character("backpack", 120, 8), "right:64px;bottom:50px"), "46px 64px")
 slides.append(sk.poster([("dark", dk, 760), ("bone", bn, None)], W, H))
 
@@ -68,12 +68,16 @@ top = pad(sk.slide_header(4, N) + eyebrow("the community", "var(--indigo-deep)",
 slides.append(sk.poster([("lav", top, 1165), ("dark", bottom("you can be part of it", 3, sk.art(sk.sun(90, "#FFC700"), "right:70px;top:22px"), arrow=None), None)], W, H))
 
 # 12 close
-top = pad(sk.slide_header(5, N) + f'<h1 style="font-weight:400;font-size:132px;line-height:1.0;letter-spacing:-.055em;margin-top:60px">{T("For students")}<br>{T("like me.")}</h1>'
-          + f'<h2 style="font-weight:800;font-size:112px;line-height:.98;letter-spacing:-.06em;margin-top:34px">{T("And I can be")} {sk.mark(T("part of it."), "papers")}</h2>' + sk.art(sk.sun(200, "#FFC700"), "right:60px;bottom:40px"), "50px 64px")
-dk = pad(f'<p style="font-family:Archivo;font-weight:800;font-size:50px;letter-spacing:-.045em;line-height:1.05;color:#fff;max-width:520px">{T("Free. On our website.")}</p>'
-         f'<span class="pill go" data-tap style="position:absolute;right:64px;top:50px;height:92px;padding:0 44px;font-size:38px;font-weight:800">{T("shikshaq.in")}</span>'
-         f'<div style="position:absolute;left:64px;bottom:44px">{aq_pill()}</div>', "50px 64px")
-slides.append(sk.poster([("bone", top, 860), ("dark", dk, None)], W, H))
+top = pad(sk.slide_header(5, N) + f'<h1 style="font-weight:400;font-size:116px;line-height:1.0;letter-spacing:-.055em;margin-top:30px">{T("For students")}<br>{T("like me.")}</h1>'
+          + f'<h2 style="font-weight:800;font-size:92px;line-height:.98;letter-spacing:-.06em;margin-top:22px">{T("And I can be")} {sk.mark(T("part of it."), "papers")}</h2>' + sk.art(sk.sun(130, "#FFC700"), "right:60px;bottom:30px"), "50px 64px")
+def how(n, t):
+    return (f'<div style="display:flex;align-items:center;gap:22px;margin-top:16px"><span style="flex:none;width:64px;height:64px;border-radius:50%;background:#F9F5F1;color:#1C1B19;display:grid;place-items:center;font-family:Archivo;font-weight:800;font-size:38px">{n}</span>'
+            f'<span style="font-family:Archivo;font-weight:800;font-size:42px;letter-spacing:-.04em;line-height:1.05;color:#fff">{T(t)}</span></div>')
+dk = pad(f'<p style="font-family:Geist;font-weight:600;font-size:28px;color:#BDB6AD">{T("how you can be part of it")}</p>'
+         + how(1, "Send us a paper you have.") + how(2, "Recommend a teacher.") + how(3, "Teach? List yourself, free.")
+         + f'<span class="pill go" data-tap style="position:absolute;right:64px;bottom:44px;height:80px;padding:0 40px;font-size:34px;font-weight:800">{T("shikshaq.in")}</span>'
+         + f'<div style="position:absolute;left:64px;bottom:44px">{aq_pill()}</div>', "46px 64px")
+slides.append(sk.poster([("bone", top, 700), ("dark", dk, None)], W, H))
 
 errs, warns = sk.copy_gate(strings); print(errs); assert not errs, errs
 async def main():
